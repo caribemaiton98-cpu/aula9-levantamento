@@ -1,12 +1,9 @@
 # Aula 9 — Levantamento, exemplos e testes de aceitação
 
-Repositório de treino da Aula 9. O exemplo de domínio utilizado é a gestão de reservas de equipamento multimédia.
+Exercício de treino sobre regras de reservas de equipamento multimédia.
 
-## Requisitos
-- Python 3.10 ou superior
-- pytest
+## Preparar no Windows 11
 
-## Preparação no Windows PowerShell
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -15,9 +12,13 @@ python -m pytest -v
 ```
 
 ## Estrutura
-- `exemplos.md`: exemplos e regras observáveis.
-- `tests/aceitacao/`: testes de aceitação.
-- `src/reservas.py`: implementação mínima exercitada pelos testes.
-- `RETRO.md`: reflexão sobre o trabalho.
 
-**Nota sobre TDD e commits:** os testes e a implementação incluídos representam o estado final funcional. Para cumprir a evidência de commits pedida pela docente, regista no teu Git os passos reais: primeiro o teste (RED), depois cada correção (GREEN) e, se necessário, a refatoração (REFACTOR). Não cries commits retroativos nem afirmes que fizeste experiências que não realizaste.
+- `exemplos.md` — cenários em linguagem Dado/Quando/Então.
+- `src/reservas.py` — regras de validação e deteção de conflitos.
+- `tests/aceitacao/test_reservas.py` — testes de aceitação.
+- `RETRO.md` — retrospetiva de treino.
+- `docs/COMO_REGISTAR_TDD.md` — orientação para documentar os ciclos TDD.
+
+## Importante sobre os commits
+
+Este ZIP contém o estado final funcional. Não cria nem simula commits anteriores. Os commits `red:`, `green:` e `refactor:` têm de ser feitos no teu repositório Git, durante as etapas reais de teste e implementação. Consulta `docs/COMO_REGISTAR_TDD.md`.

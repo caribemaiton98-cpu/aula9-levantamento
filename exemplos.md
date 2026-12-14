@@ -1,31 +1,39 @@
 # Exemplos — Gestão de reservas de equipamento multimédia
 
-## Exemplo 1 — Impedir sobreposição de reservas
+Os períodos são representados como intervalos [início, fim): a data final não está incluída. Assim, uma reserva pode começar no dia em que termina a anterior.
 
-**Contexto:** uma câmara está reservada de 5 a 8 de novembro.
+## Exemplo 1 — Recusar sobreposição
 
-- Dado que a câmara está reservada de 5 a 8 de novembro
-- Quando um utilizador tenta reservá-la de 7 a 10 de novembro
-- Então o sistema deve recusar a nova reserva por existir sobreposição.
-
-**Regra:** dois períodos sobrepõem-se quando o início de um é anterior ao fim do outro e o fim é posterior ao início do outro. Consideram-se intervalos [início, fim), isto é, uma reserva pode começar no mesmo dia em que termina a anterior.
+- **Dado** que uma câmara está reservada de 5 a 8 de novembro
+- **Quando** outro utilizador tenta reservá-la de 7 a 10 de novembro
+- **Então** o sistema recusa a nova reserva.
 
 ## Exemplo 2 — Aceitar reservas consecutivas
 
-**Contexto:** uma câmara está reservada de 5 a 8 de novembro.
+- **Dado** que uma câmara está reservada de 5 a 8 de novembro
+- **Quando** outro utilizador tenta reservá-la de 8 a 10 de novembro
+- **Então** o sistema aceita a nova reserva.
 
-- Dado que a câmara está reservada de 5 a 8 de novembro
-- Quando outro utilizador a tenta reservar de 8 a 10 de novembro
-- Então o sistema deve aceitar a reserva, porque os períodos são consecutivos e não se sobrepõem.
+## Exemplo 3 — Rejeitar período inválido
 
-## Exemplo 3 — Rejeitar um período inválido
+- **Dado** que a data de início é 10 de novembro
+- **Quando** a data de fim é 8 de novembro
+- **Então** o sistema rejeita o período.
 
-- Dado que um utilizador indica 10 de novembro como início
-- Quando indica 8 de novembro como fim
-- Então o sistema deve rejeitar o período, porque a data final não pode ser anterior à data inicial.
+## Exemplo 4 — Verificar várias reservas
 
-## Pressupostos deste exercício
+- **Dado** que existem reservas de 5 a 8 e de 12 a 15 de novembro
+- **Quando** é pedida uma nova reserva de 7 a 10 de novembro
+- **Então** o sistema identifica a primeira reserva como conflito e recusa o pedido.
 
-- As datas são recebidas como objetos `date` do Python.
-- O equipamento é identificado fora destas funções; aqui testa-se apenas a regra temporal.
-- A data final é exclusiva para permitir reservas consecutivas.
+## Exemplo 5 — Aceitar pedido sem conflito
+
+- **Dado** que existem reservas de 5 a 8 e de 12 a 15 de novembro
+- **Quando** é pedida uma nova reserva de 8 a 12 de novembro
+- **Então** o sistema aceita o pedido, porque não há sobreposição.
+
+## Pressupostos
+
+- As datas são objetos `datetime.date`.
+- O equipamento é identificado fora destas funções.
+- Os exemplos isolam as regras temporais; não representam uma aplicação completa de gestão de empréstimos.

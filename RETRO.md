@@ -1,18 +1,19 @@
 # Retrospetiva — Aula 9
 
 ## O que correu bem
-- Os exemplos em linguagem natural foram convertidos em testes com nomes que descrevem o cenário.
-- Os testes de aceitação verificam comportamentos observáveis, sem testar detalhes internos da implementação.
+- Os cenários foram escritos em linguagem Dado/Quando/Então.
+- Os testes verificam regras observáveis: sobreposição, consecutividade e validade das datas.
+- A deteção de conflitos foi separada da decisão de aceitar uma nova reserva.
 
 ## O que foi difícil
-- Distinguir sobreposição de reservas consecutivas e definir claramente se a data final é inclusiva ou exclusiva.
+- Definir se a data final é inclusiva ou exclusiva. Neste exercício foi adotado o intervalo [início, fim), permitindo reservas consecutivas.
 
 ## O que melhorar
 - Confirmar as regras de negócio com a Product Owner antes de implementar.
-- Registar cada etapa de TDD no próprio dia e com commits pequenos.
+- Executar e registar o ciclo RED/GREEN/REFACTOR por cada alteração, com commits feitos no momento.
 
 ## Duas experiências do passo 3 do roteiro
-Preencher depois de executar as duas experiências do roteiro da docente. Não inventar a frase de conclusão: registar aqui exatamente o que foi observado.
+Preencher com a frase exata obtida depois de executar as duas experiências indicadas no roteiro da docente. O roteiro não foi incluído no material recebido, por isso este campo fica por completar.
 
 ## Ação concreta
-- Antes de implementar uma regra, escrever o exemplo Dado/Quando/Então e criar o teste de aceitação correspondente.
+- Na próxima iteração, escrever primeiro o critério de aceitação e o teste correspondente, antes de alterar o código.

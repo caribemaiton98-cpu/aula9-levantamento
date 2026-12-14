@@ -1,10 +1,14 @@
-"""Regras temporais mínimas para reservas de equipamento."""
+"""Regras temporais para reservas de equipamento multimédia."""
 
 from datetime import date
+from collections.abc import Iterable
+
+
+Periodo = tuple[date, date]
 
 
 def validar_periodo(data_inicio: date, data_fim: date) -> None:
-    """Valida um período de reserva [início, fim)."""
+    """Valida um período [início, fim), exigindo fim posterior ao início."""
     if data_fim <= data_inicio:
         raise ValueError("A data de fim tem de ser posterior à data de início.")
 
@@ -31,3 +35,26 @@ def pode_reservar(
     return not existe_conflito(
         inicio_existente, fim_existente, novo_inicio, novo_fim
     )
+
+
+def encontrar_conflitos(
+    reservas_existentes: Iterable[Periodo],
+    nova_reserva: Periodo,
+) -> list[Periodo]:
+    """Devolve todas as reservas existentes que colidem com a nova reserva."""
+    novo_inicio, novo_fim = nova_reserva
+    validar_periodo(novo_inicio, novo_fim)
+
+    conflitos = []
+    for inicio, fim in reservas_existentes:
+        if existe_conflito(inicio, fim, novo_inicio, novo_fim):
+            conflitos.append((inicio, fim))
+    return conflitos
+
+
+def pode_reservar_varias(
+    reservas_existentes: Iterable[Periodo],
+    nova_reserva: Periodo,
+) -> bool:
+    """Devolve True se a nova reserva não colidir com nenhuma existente."""
+    return len(encontrar_conflitos(reservas_existentes, nova_reserva)) == 0
